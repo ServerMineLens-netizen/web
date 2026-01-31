@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Pixel Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Courier New', monospace; }
+        .pixel-title { font-family: 'Press Start 2P', cursive; }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i class="fas fa-cube"></i>
+            <h1>MINECRAFT PIXEL HUB</h1>
+        </div>
+        
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="nav-menu" id="navMenu">
+            <a href="#home" class="nav-link active"><i class="fas fa-home"></i> Inicio</a>
+            <a href="#plugins" class="nav-link"><i class="fas fa-plug"></i> Plugins</a>
+            <a href="#maps" class="nav-link"><i class="fas fa-map"></i> Mapas</a>
+            <a href="#servers" class="nav-link"><i class="fas fa-server"></i> Servers</a>
+            <a href="#videos" class="nav-link"><i class="fas fa-video"></i> Videos</a>
+            <a href="#host" class="nav-link"><i class="fas fa-cloud"></i> Host</a>
+            
+            <div class="nav-user">
+                <div id="guestUser">
+                    <a href="login.html" class="btn-secondary pixel-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                    <a href="register.html" class="btn-primary pixel-btn">
+                        <i class="fas fa-user-plus"></i> Registro
+                    </a>
+                </div>
+                <div id="loggedUser" style="display: none;">
+                    <button class="btn-secondary pixel-btn" id="uploadBtn">
+                        <i class="fas fa-upload"></i> Subir
+                    </button>
+                    <button class="btn-primary pixel-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <h1 class="pixel-title">🎮 MINECRAFT PIXEL HUB</h1>
+        <p class="pixel-text">La mejor plataforma para contenido Minecraft: plugins, mapas, servers y más</p>
+        <div class="hero-buttons">
+            <button class="btn-primary pixel-btn" id="exploreBtn">
+                <i class="fas fa-search"></i> Explorar
+            </button>
+            <button class="btn-secondary pixel-btn" id="uploadMainBtn">
+                <i class="fas fa-cloud-upload-alt"></i> Subir Contenido
+            </button>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-card">
+            <i class="fas fa-download"></i>
+            <h3 id="totalDownloads">1,250</h3>
+            <p>Descargas</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <h3 id="totalUsers">540</h3>
+            <p>Usuarios</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-box-open"></i>
+            <h3 id="totalPosts">89</h3>
+            <p>Publicaciones</p>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-eye"></i>
+            <h3 id="totalViews">12.5K</h3>
+            <p>Visitas</p>
+        </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="category-filters">
+        <button class="filter-btn active" data-category="all">Todo</button>
+        <button class="filter-btn" data-category="plugins">Plugins</button>
+        <button class="filter-btn" data-category="maps">Mapas</button>
+        <button class="filter-btn" data-category="servers">Servers</button>
+        <button class="filter-btn" data-category="videos">Videos</button>
+        <button class="filter-btn" data-category="host">Host</button>
+    </div>
+
+    <!-- POSTS -->
+    <div class="posts-container" id="postsContainer">
+        <!-- Las publicaciones se cargan aquí -->
+        <div class="loading">
+            <div class="pixel-loader"></div>
+            <p>Cargando contenido...</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-cube"></i>
+                <h3>Minecraft Pixel Hub</h3>
+                <p>Plataforma comunitaria de contenido Minecraft</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Contenido</h4>
+                    <a href="#plugins">Plugins</a>
+                    <a href="#maps">Mapas</a>
+                    <a href="#servers">Servers</a>
+                    <a href="#videos">Videos</a>
+                    <a href="#host">Host</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Comunidad</h4>
+                    <a href="#">Normas</a>
+                    <a href="#">Foro</a>
+                    <a href="#">Discord</a>
+                    <a href="#">Contribuir</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <a href="#">Términos</a>
+                    <a href="#">Privacidad</a>
+                    <a href="#">Cookies</a>
+                    <a href="#">DMCA</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 Minecraft Pixel Hub. No afiliado con Mojang/Microsoft.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal" id="postModal">
+        <div class="modal-content pixel-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">Título</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img id="modalImage" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <div class="modal-stats">
+                        <span><i class="fas fa-eye"></i> <span id="modalViews">0</span> vistas</span>
+                        <span><i class="fas fa-download"></i> <span id="modalDownloads">0</span> descargas</span>
+                        <span><i class="fas fa-user"></i> <span id="modalAuthor">Autor</span></span>
+                        <span><i class="fas fa-calendar"></i> <span id="modalDate">Fecha</span></span>
+                    </div>
+                    <div class="modal-description">
+                        <h4>Descripción</h4>
+                        <p id="modalDescription">...</p>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-primary pixel-btn" id="modalDownloadBtn">
+                            <i class="fas fa-download"></i> Descargar
+                        </button>
+                        <button class="btn-secondary pixel-btn" id="modalCloseBtn">
+                            <i class="fas fa-times"></i> Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
